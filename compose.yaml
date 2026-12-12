@@ -1,0 +1,13 @@
+services:
+  lab:
+    build: .
+    image: ft_md5-lab
+    container_name: ft_md5-lab
+    # run as your host user, so files made in the container are not owned by root
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - .:/ft_md5
+    working_dir: /ft_md5
+    # keep the container alive, so "docker compose exec" can run commands in it
+    command: sleep infinity
+    init: true
