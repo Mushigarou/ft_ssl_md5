@@ -1,6 +1,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <errno.h>
+#include "utils.h"
 
 #define IS_LITTLE_ENDIAN (1 == *(unsigned char *)&(const int){1})
 #define IS_BIG_ENDIAN (0 == *(unsigned char *)&(const int){1})

@@ -1,4 +1,7 @@
 ft_ssl
+# genearated by bear "bear -- make"
+compile_commands.json
+.vscode/
 
 # Prerequisites
 *.d

@@ -1,9 +1,12 @@
 #include <stdio.h>
 #include "utils.h"
+#include "dispatch.h"
 
-int main()
+
+int main(int ac, char **av)
 {
-    rotateL(0xff, 4);
-    printf("hello !");
+    if (ac < 2)
+        usage(NULL);
+    dispatch(ac - 1, &av[1]);
     return 0;
 }
