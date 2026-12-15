@@ -3,13 +3,14 @@
 #include <string.h>
 #include <errno.h>
 #include "utils.h"
+#include "libft.h"
 
 #define IS_LITTLE_ENDIAN (1 == *(unsigned char *)&(const int){1})
 #define IS_BIG_ENDIAN (0 == *(unsigned char *)&(const int){1})
 
 // MSB goes to LSB
 void    btoiMsb(char *str) {
-    if ((str == NULL) | (strlen(str) != 32))
+    if ((str == NULL) | (ft_strlen(str) != 32))
         return ;
     u_int32_t result = 0;
     for (int i = 0;*str != '\0'; str++, i++) {
@@ -21,7 +22,7 @@ void    btoiMsb(char *str) {
 
 // LSB goes to LSB
 void    btoiLsb(char *str) {
-    if ((str == NULL) | (strlen(str) != 32))
+    if ((str == NULL) | (ft_strlen(str) != 32))
         return ;
 
     u_int32_t result = 0;

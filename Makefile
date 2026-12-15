@@ -1,7 +1,7 @@
 NAME = ft_ssl
 
-CC = gcc
-CFLAGS = -Wall -Werror -Wextra
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
 DEBUG_FLAGS = -g
 SRC_DIR = src
 SRC_FILES = $(shell find ${SRC_DIR} -type f -name '*.c')
@@ -9,7 +9,9 @@ OBJ_DIR = obj
 OBJ_FILES = $(patsubst ${SRC_DIR}/%, $(OBJ_DIR)/%, $(SRC_FILES:.c=.o))
 DEPS_FILES = $(patsubst ${SRC_DIR}/%, $(OBJ_DIR)/%, $(SRC_FILES:.c=.d))
 DEPFLAGS := -MMD -MP
-INCLUDE = -I${SRC_DIR}/utils/include -I${SRC_DIR}/lib/include
+LIBFT_DIR = BedrockLibc
+LIBFT_A = BedrockLibc/libft.a
+INCLUDE = -I${SRC_DIR}/utils/include -I${SRC_DIR}/lib/include -I ${LIBFT_DIR}/inc
 RM = rm -rf
 CMD ?= ls -la
 
@@ -17,29 +19,38 @@ HRED = "\e[1;91m"
 HWHT = "\e[1;97m"
 NC ='\033[0m'
 
+MAKE_FLAGS= --no-print-directory -C
+
 export UID := $(shell id -u)
 export GID := $(shell id -g)
 
 all: ${NAME}
 
-${NAME}: ${OBJ_FILES}
-	@${CC} ${CFLAGS} ${DEBUG_FLAGS} $^ -o $@ 
+${NAME}: ${LIBFT_A} ${OBJ_FILES}
+	@${CC} ${CFLAGS} ${DEBUG_FLAGS} ${OBJ_FILES} ${LIBFT_A} -o $@ 
+
+${LIBFT_A}: FORCE
+	@${MAKE} ${MAKE_FLAGS} BedrockLibc
+
+FORCE:
 
 ${OBJ_DIR}/%.o: ${SRC_DIR}/%.c
 	@mkdir -p ${dir $@}
 	@ printf $(HRED)"[+]"$(HWHT)" COMPILING"$(HRED)" ⤐  "$(HWHT)"%s\n"$(NC) $(notdir $<)
-	@${CC} ${CFLAGS} ${INCLUDE} ${DEPFLAGS}  -c $< -o $@
+	@${CC} ${CFLAGS} ${DEBUG_FLAGS} ${INCLUDE} ${DEPFLAGS}  -c $<  -o $@ 
 
 clean :
+	@ ${MAKE} clean ${MAKE_FLAGS} BedrockLibc
 	@ $(RM) $(OBJ_DIR)
 
 fclean : clean
+	@ ${MAKE} fclean ${MAKE_FLAGS} BedrockLibc
 	@ $(RM) $(NAME)
 
 re : fclean all
 
 vs-intell: fclean
-	@bear -- make
+	@bear -- ${MAKE}
 
 -include ${DEPS_FILES}
 
